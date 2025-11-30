@@ -1,0 +1,40 @@
+package studiplayer.audio;
+import java.util.Arrays;
+import java.util.Iterator;
+import java.util.List;
+
+public class ControllablePlayListIterator implements Iterator<AudioFile> {
+	
+	List<AudioFile> list;
+	int current;
+	
+	public ControllablePlayListIterator(List<AudioFile> audioFileList) {
+		list = audioFileList;
+		current = 0;
+	}
+
+	public boolean hasNext() {
+		return current < list.size();
+	}
+
+	public AudioFile next() {
+		AudioFile next = list.get(current);
+		current ++;
+		return next;
+	}
+	
+	List<AudioFile> files = Arrays.asList(
+		    new TaggedFile("audiofiles/Rock 812.mp3"),
+		    new TaggedFile("audiofiles/Eisbach Deep Snow.ogg"),
+		    new TaggedFile("audiofiles/wellenmeister_awakening.ogg")
+		);
+
+		ControllablePlayListIterator it = new ControllablePlayListIterator(files);
+
+		while (it.hasNext()) {
+		    System.out.println(it.next());
+		}
+
+
+}
+

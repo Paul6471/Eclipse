@@ -1,0 +1,23 @@
+package studiplayer.audio;
+import java.util.Iterator;
+import java.util.List;
+
+public class ControllablePlayListIterator implements Iterator<AudioFile> {
+	
+	public ControllablePlayListIterator(List<AudioFile> list) {
+		
+	}
+
+	@Override
+	public boolean hasNext() {
+		// TODO Auto-generated method stub
+		return false;
+	}
+
+	@Override
+	public Object next() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+}

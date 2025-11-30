@@ -1,0 +1,40 @@
+package studiplayer.audio;
+import java.util.Iterator;
+import java.util.List;
+
+public class ControllablePlayListIterator implements Iterator<AudioFile> {
+	
+	List<AudioFile> list;
+	int current;
+	
+	public ControllablePlayListIterator(List<AudioFile> audioFileList) {
+		list = audioFileList;
+		current = 0;
+	}
+
+	public boolean hasNext() {
+		return current < list.size();
+	}
+
+	public AudioFile next() {
+		AudioFile next = list.get(current);
+		current ++;
+		return next;
+	}
+	
+	public AudioFile jumpToAudioFile(AudioFile file) {
+		int index = list.indexOf(file);
+		
+		if(index != -1 && index < list.size()-1) {
+			current = index + 1;
+			return file;
+		} else if (index == list.size()-1){
+			current = list.size()-1;
+			return file;
+		} else {
+			return null;
+		}
+	}
+
+}
+

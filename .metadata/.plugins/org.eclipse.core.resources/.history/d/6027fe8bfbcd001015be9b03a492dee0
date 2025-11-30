@@ -1,0 +1,28 @@
+package studiplayer.audio;
+
+import java.util.Comparator;
+
+public class AlbumComparator implements Comparator<AudioFile> {
+
+    @Override
+    public int compare(AudioFile o1, AudioFile o2) {
+        if (o1 == null || o2 == null) {
+            throw new RuntimeException("AudioFile is null");
+        }
+
+        String album1 = (o1 instanceof TaggedFile tf1) ? tf1.getAlbum() : null;
+        String album2 = (o2 instanceof TaggedFile tf2) ? tf2.getAlbum() : null;
+
+        // Beide haben ein Album → alphabetisch
+        if (album1 != null && album2 != null) {
+            return album1.compareToIgnoreCase(album2);
+        }
+
+        // Nur einer hat Album → der mit Album kommt zuerst
+        if (album1 != null) return -1;
+        if (album2 != null) return 1;
+
+        // Beide haben kein Album → nach Titel alphabetisch
+        return o1.getTitle().compareToIgnoreCase(o2.getTitle());
+    }
+}
